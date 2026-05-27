@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Документы — GovSec Lab{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h2 class="mb-0">Документы</h2>
+  <div class="text-muted">Список доступен всем авторизованным пользователям (IDOR/authorization).</div>
+</div>
+
+<div class="card shadow-sm mb-3">
+  <div class="card-body">
+    <form method="get" action="{{ url_for('documents') }}" class="row g-2 align-items-end">
+      <div class="col-12 col-md-8">
+        <label class="form-label">Поиск (параметр `q` уязвим к SQL Injection)</label>
+        <input class="form-control" name="q" value="{{ q }}" />
+      </div>
+      <div class="col-12 col-md-4">
+        <button class="btn btn-primary w-100" type="submit">Найти</button>
+      </div>
+    </form>
+    <div class="form-text mt-2">
+      Пример: <code>%' OR 1=1 --</code>
+    </div>
+  </div>
+</div>
+
+<div class="list-group">
+  {% for doc in docs %}
+    <a
+      class="list-group-item list-group-item-action"
+      href="{{ url_for('document_detail', document_id=doc['id']) }}"
+    >
+      <div class="fw-semibold">{{ doc['title'] }}</div>
+      <div class="text-muted small">ID: {{ doc['id'] }} | {{ doc['created_at'] }}</div>
+    </a>
+  {% else %}
+    <div class="list-group-item text-muted">Документов нет.</div>
+  {% endfor %}
+</div>
+{% endblock %}
+

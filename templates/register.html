@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация — GovSec Lab{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="card-title mb-3">Регистрация</h3>
+
+        <form method="post" action="{{ url_for('register') }}">
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input class="form-control" name="username" />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input class="form-control" name="password" type="password" />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Роль</label>
+            <select class="form-select" name="role">
+              <option value="user" selected>user</option>
+              <option value="officer">officer</option>
+              <option value="admin">admin</option>
+            </select>
+            <div class="form-text">
+              Учебная уязвимость: сервер доверяет выбранной роли и сохраняет plaintext пароли.
+            </div>
+          </div>
+
+          <button class="btn btn-success" type="submit">Создать аккаунт</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
